@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title id="pageTitle">Hexa Forge</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<script src="https://unpkg.com/tonweb@latest/dist/tonweb.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="body">
+
+<div id="loadingScreen" oncontextmenu="return false;">
+    <div class="loader-content">
+        <img src="https://i.postimg.cc/XJPmyy91/file-000000008fa071fdb953b396d83c81ec.png" class="loader-logo" draggable="false" alt="Hexa Forge">
+        <div class="loader-title">HEXA FORGE</div>
+        <div class="modern-spinner"></div>
+    </div>
+</div>
+
+<div id="taskNotification" class="notification-hide">
+    <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
+    <span id="taskNotificationText"></span>
+</div>
+
+<div class="container">
+  
+  <div id="adsPage" class="page active">
+    <div class="balance-card">
+      <h3 data-translate-key="yourBalance">Your Balance</h3>
+      <div class="amount-wrap">
+          <div class="amount"><span id="balance">0.000</span></div>
+          <div class="currency">TON</div>
+      </div>
+    </div>
+    
+    <div class="ad-card mining-premium" id="miningCard">
+        <h2 data-translate-key="miningTitle" style="margin-bottom: 25px; font-weight: 900; font-size: 22px; position:relative; z-index:2;">Hexa Mining</h2>
+        
+        <div class="mining-circle-wrap">
+            <svg class="mining-progress-ring">
+                <circle class="ring-bg" cx="90" cy="90" r="80"></circle>
+                <circle class="ring-fill" id="miningRing" cx="90" cy="90" r="80"></circle>
+            </svg>
+            <div class="mining-status-content">
+                <div id="miningTimer" class="mining-timer">08:00:00</div>
+                <div id="miningAmountText" class="mining-amount">+0.01 TON</div>
+            </div>
+        </div>
+
+        <div class="mining-stats">
+            <div class="mining-stat-box">
+                <span data-translate-key="dailyProfit">Daily</span>
+                <strong id="dailyMiningProfit">0.03 TON</strong>
+            </div>
+            <div class="mining-stat-box">
+                <span data-translate-key="cycleReward">Per 8h</span>
+                <strong id="cycleMiningReward">0.01 TON</strong>
+            </div>
+        </div>
+
+        <div class="mining-controls">
+            <button id="miningBtn" class="ad-btn" onclick="handleMiningAction()">
+                <span class="ad-btn-content">
+                    <i data-lucide="zap" style="width:20px;height:20px;"></i>
+                    <span id="miningBtnText" data-translate-key="startMining">Start Mining</span>
+                </span>
+            </button>
+            <button class="boost-btn" onclick="goToMarket()">
+                <i data-lucide="rocket" style="width:22px;height:22px;"></i>
+                <span data-translate-key="boostMining">Boost</span>
+            </button>
+        </div>
+    </div>
+  </div>
+
+  <div id="marketPage" class="page">
+    <div class="balance-card">
+      <h3 data-translate-key="yourBalance">Your Balance</h3>
+      <div class="amount-wrap">
+          <div class="amount"><span id="balance4">0.000</span></div>
+          <div class="currency">TON</div>
+      </div>
+    </div>
+
+    <div id="marketAlert" class="alert"></div>
+
+    <div class="vip-card">
+        <div class="gift-badge" data-translate-key="gpuGift1">+3 TON Gift</div>
+        <div class="vip-header">
+            <div class="vip-title"><i data-lucide="cpu"></i> Hexa Miner V1</div>
+            <div class="vip-price">15 TON</div>
+        </div>
+        <ul class="vip-features">
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuReward1">Daily 1 TON</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuDays1">Active for 21 Days</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuBenefit">Boosted Mining Speed</span></li>
+        </ul>
+        <button id="gpu1Btn" class="vip-btn" onclick="buyGpu(1, 15, 21)"><i data-lucide="shopping-cart"></i> <span data-translate-key="buyGpuBtn">Buy Miner</span></button>
+    </div>
+
+    <div class="vip-card">
+        <div class="gift-badge" data-translate-key="gpuGift2">+7 TON Gift</div>
+        <div class="vip-header">
+            <div class="vip-title"><i data-lucide="cpu"></i> Hexa Miner V2</div>
+            <div class="vip-price">40 TON</div>
+        </div>
+        <ul class="vip-features">
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuReward2">Daily 2.5 TON</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuDays2">Active for 23 Days</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuBenefit">Boosted Mining Speed</span></li>
+        </ul>
+        <button id="gpu2Btn" class="vip-btn" onclick="buyGpu(2, 40, 23)"><i data-lucide="shopping-cart"></i> <span data-translate-key="buyGpuBtn">Buy Miner</span></button>
+    </div>
+
+    <div class="vip-card" style="border-color: #F59E0B; box-shadow: 0 8px 30px rgba(245, 158, 11, 0.1);">
+        <div class="gift-badge" data-translate-key="gpuGift3">+10 TON Gift</div>
+        <div class="vip-header">
+            <div class="vip-title" style="color: #F59E0B;"><i data-lucide="zap"></i> Hexa Miner V3 Pro</div>
+            <div class="vip-price">75 TON</div>
+        </div>
+        <ul class="vip-features">
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuReward3">Daily 5 TON</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuDays3">Active for 25 Days</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuBenefit">Boosted Mining Speed</span></li>
+        </ul>
+        <button id="gpu3Btn" class="vip-btn" onclick="buyGpu(3, 75, 25)"><i data-lucide="shopping-cart"></i> <span data-translate-key="buyGpuBtn">Buy Miner</span></button>
+    </div>
+
+    <div class="vip-card" style="border-color: #8B5CF6; box-shadow: 0 8px 30px rgba(139, 92, 246, 0.1);">
+        <div class="gift-badge" data-translate-key="gpuGift4">+20 TON Gift</div>
+        <div class="vip-header">
+            <div class="vip-title" style="color: #8B5CF6;"><i data-lucide="flame"></i> Hexa Miner V4 Ultra</div>
+            <div class="vip-price">200 TON</div>
+        </div>
+        <ul class="vip-features">
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuReward4">Daily 12 TON</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuDays4">Active for 30 Days</span></li>
+            <li><i data-lucide="check-circle"></i> <span data-translate-key="gpuBenefit">Boosted Mining Speed</span></li>
+        </ul>
+        <button id="gpu4Btn" class="vip-btn" onclick="buyGpu(4, 200, 30)" style="background: linear-gradient(135deg, #8B5CF6, #7C3AED); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 25px rgba(139, 92, 246, 0.35);"><i data-lucide="shopping-cart"></i> <span data-translate-key="buyGpuBtn">Buy Miner</span></button>
+    </div>
+  </div>
+  
+  <div id="tasksPage" class="page">
+    <div class="balance-card">
+      <h3 data-translate-key="yourBalance">Your Balance</h3>
+      <div class="amount-wrap">
+          <div class="amount"><span id="balance3">0.000</span></div>
+          <div class="currency">TON</div>
+      </div>
+    </div>
+
+    <div class="task-list">
+        <div class="task-item">
+            <div id="adRewardNotificationContainer"></div> 
+            <div class="task-header">
+                <div class="task-title">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #10B981, #047857);"><i data-lucide="play-circle" style="width:20px;height:20px;"></i></div>
+                    <span data-translate-key="dailyAdsHeader">Daily Ads</span>
+                </div>
+                <div class="task-reward-badge">+0.001 TON</div>
+            </div>
+            <div class="task-desc">
+                <div class="stats" style="margin-top:0;">
+                    <div class="stat" style="padding:8px;"><span id="adsCount" style="font-size:14px;">0</span><label data-translate-key="watched">Watched</label></div>
+                    <div class="stat" style="padding:8px;"><span data-translate-key="maxCount" style="font-size:14px;">50</span><label data-translate-key="maximum">Max</label></div>
+                </div>
+                <div class="progress" style="margin-top: 15px;"><div class="progress-fill" id="progress"></div></div>
+            </div>
+            <button id="adBtn" class="task-btn action" style="background: linear-gradient(135deg, #10B981, #047857); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(16, 185, 129, 0.3);">
+                <span class="ad-btn-content">
+                    <i data-lucide="play" style="width:20px;height:20px;"></i>
+                    <span data-translate-key="watchAd">Watch Ad</span>
+                </span>
+            </button>
+            <div id="msg" style="text-align: center;"></div>
+        </div>
+
+        <div class="task-item">
+            <div class="task-header">
+                <div class="task-title">
+                    <div class="task-icon"><i data-lucide="users" style="width:20px;height:20px;"></i></div>
+                    <span data-translate-key="joinCommunityTitle">Join Community</span>
+                </div>
+                <div class="task-reward-badge" id="taskJoinRewardBadge">0.05 TON</div>
+            </div>
+            <div class="task-desc" data-translate-key="joinCommunityDesc">Join our official community channel and earn!</div>
+            <button id="joinBtn" class="task-btn action">
+                <i data-lucide="send" style="width:20px;height:20px;"></i>
+                <span data-translate-key="joinBtnText">Join Channel</span>
+            </button>
+        </div>
+    </div>
+  </div>
+  
+  <div id="walletPage" class="page">
+    <div class="balance-card">
+      <h3 data-translate-key="yourBalance">Your Balance</h3>
+      <div class="amount-wrap">
+          <div class="amount"><span id="balance2">0.000</span></div>
+          <div class="currency">TON</div>
+      </div>
+    </div>
+
+    <div id="ton-connect-btn" style="display: flex; justify-content: center; margin-bottom: 25px;"></div>
+    
+    <div class="wallet-actions">
+        <button id="btnDepositTab" class="wallet-action-btn active" data-translate-key="depositTitleTab">Deposit</button>
+        <button id="btnWithdrawTab" class="wallet-action-btn" data-translate-key="withdrawTitleTab">Withdrawal</button>
+    </div>
+
+    <div id="depositSection">
+        <div id="depositFormWrap" style="display:block;">
+            <p style="text-align:center; color:var(--text-muted); font-size: 14px; font-weight: 500; margin-bottom: 15px;" data-translate-key="depositInfo">Add TON directly from your connected wallet.</p>
+            <input id="depositAmount" class="input-field" type="text" inputmode="decimal" placeholder="Amount (Min 0.1 TON)">
+            
+            <button id="confirmDepositBtn" class="submit-btn">
+                <i data-lucide="arrow-down-circle"></i>
+                <span data-translate-key="depositActionBtn">Deposit TON</span>
+            </button>
+            <div id="depositAlert" class="alert"></div>
+        </div>
+    </div>
+
+    <div id="withdrawSection" style="display:none;">
+        <div id="methodsContainer">
+            <h2 style="text-align:center;margin-bottom:8px;color:var(--text-dark);font-weight:800; font-size:20px;" data-translate-key="withdrawTitle">Withdrawal</h2>
+            <p style="text-align:center; color:var(--text-muted); font-size: 14px; font-weight: 500; margin-bottom: 25px;" data-translate-key="selectMethod">Select withdrawal method</p>
+            
+            <div class="method-list" id="methods">
+              <div class="method" data-type="ton">
+                  <img src="https://i.postimg.cc/CM6QcxtM/IMG-20260413-182028-903.jpg" alt="TON" class="method-logo" draggable="false">
+                  <span class="method-text">TON Coin</span>
+                  <span class="min-withdraw-label" data-translate-key="minTonLabel">Min: {min} TON</span>
+              </div>
+            </div>
+        </div>
+
+        <div id="form">
+          <button id="backBtn" style="background:var(--input-bg); border:1.5px solid var(--card-border); color:var(--text-dark); font-weight:700; font-size:14px; border-radius: 16px; padding: 12px 20px; width: max-content; margin: 0 0 25px 0; box-shadow: none;">
+            <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+            <span data-translate-key="back">Back</span>
+          </button>
+          
+          <h3 style="margin-bottom: 18px; font-weight: 800; color: var(--text-dark); font-size: 18px;" data-translate-key="withdrawTonTitle">Withdraw TON</h3>
+          
+          <input id="details" class="input-field" placeholder="Your TON Wallet Address" type="text">
+          <input id="amount" class="input-field" type="text" inputmode="decimal" placeholder="Amount (Min {min} TON)">
+          
+          <div id="feeCalcBox" class="fee-calc-box">
+              <span style="color:var(--text-muted); font-weight:500;" data-translate-key="feeText">Network Fee (5%):</span> <span id="feeAmount">0.00</span> TON<br>
+              <span style="color:var(--text-muted); font-weight:500;" data-translate-key="receiveText">You will receive:</span> <span id="receiveAmount">0.00</span> TON
+          </div>
+
+          <button id="withdrawBtn" class="submit-btn">
+            <i data-lucide="arrow-up-circle"></i>
+            <span data-translate-key="withdraw">Withdraw</span>
+          </button>
+          <div id="alert" class="alert"></div>
+        </div>
+    </div>
+
+    <div class="history-card" id="historyCard">
+        <h3 class="history-title" data-translate-key="withdrawHistory">Transaction History</h3>
+        <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <div id="profilePage" class="page">
+    <div class="profile-card" id="profileMainView">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i data-lucide="hexagon" class="default-icon"></i>
+                <img id="profileImage" src="" alt="Profile" draggable="false">
+            </div>
+            <div class="profile-info">
+                <div class="profile-name" id="displayUsername" data-translate-key="guestUser">User</div>
+                <div class="profile-id">ID: <span id="displayUserId"></span></div>
+            </div>
+        </div>
+
+        <div class="settings-list">
+            <div class="setting-item">
+                <div class="setting-info">
+                    <span class="setting-icon"><i data-lucide="globe"></i></span>
+                    <span data-translate-key="language">Language</span>
+                </div>
+                <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
+                    <option value="en">EN</option>
+                    <option value="tr">TR</option>
+                    <option value="ru">RU</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="profile-btn btn-share" onclick="openShareModal()">
+            <i data-lucide="user-plus"></i> <span data-translate-key="shareBtn">Invite Friends</span>
+        </button>
+    </div>
+  </div>
+</div>
+
+<div class="menu">
+  <button onclick="showPage('adsPage',this)" class="active" data-page-id="adsPage">
+    <i data-lucide="house" class="nav-icon"></i> <span class="nav-text" data-translate-key="home">Home</span>
+  </button>
+  <button onclick="showPage('marketPage',this)" data-page-id="marketPage">
+    <i data-lucide="shopping-cart" class="nav-icon"></i> <span class="nav-text" data-translate-key="market">Market</span>
+  </button>
+  <button onclick="showPage('tasksPage',this)" data-page-id="tasksPage">
+    <i data-lucide="layout-list" class="nav-icon"></i> <span class="nav-text" data-translate-key="tasks">Tasks</span>
+  </button>
+  <button onclick="showPage('walletPage',this)" data-page-id="walletPage">
+    <i data-lucide="wallet" class="nav-icon"></i> <span class="nav-text" data-translate-key="wallet">Wallet</span>
+  </button>
+  <button onclick="showPage('profilePage',this)" data-page-id="profilePage">
+    <i data-lucide="user" class="nav-icon"></i> <span class="nav-text" data-translate-key="profile">Profile</span>
+  </button>
+</div>
+
+<div class="modal-overlay" id="shareModalOverlay">
+    <div class="share-modal">
+        <div class="share-modal-title" data-translate-key="shareTitle">Invite Friends</div>
+        <button class="share-btn-action tg" onclick="shareOnTelegramAction()"><i data-lucide="send" style="width:18px; height:18px;"></i> <span data-translate-key="shareTelegram">Share on Telegram</span></button>
+        <button class="share-btn-action wa" onclick="shareOnWhatsappAction()"><i data-lucide="message-circle" style="width:18px; height:18px;"></i> <span data-translate-key="shareWhatsapp">Share on WhatsApp</span></button>
+        <button class="share-btn-action copy" onclick="copyRefLinkAction()"><i data-lucide="copy" style="width:18px; height:18px;"></i> <span data-translate-key="copyLink">Copy Link</span></button>
+        <button class="share-btn-action close-modal" onclick="closeShareModal()"><span data-translate-key="close">Close</span></button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
